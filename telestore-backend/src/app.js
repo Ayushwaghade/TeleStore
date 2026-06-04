@@ -51,9 +51,20 @@ async function start() {
     await mongoose.connect(mongoUri);
     console.log('MongoDB connected successfully');
     
-    // Initialize GramJS MTProto client
+    // Initialize GramJS MTProto client with self-healing retry loop
     if (process.env.TELEGRAM_SESSION && process.env.TELEGRAM_API_ID && process.env.TELEGRAM_API_HASH) {
-      await initTelegram();
+      const connectTelegram = async () => {
+        try {
+          await initTelegram();
+          console.log('Telegram client connection established successfully!');
+        } catch (tgError) {
+          console.error('Failed to initialize Telegram client:', tgError.message || tgError);
+          console.log('Old deployment session might still be active. Retrying Telegram connection in 15 seconds...');
+          setTimeout(connectTelegram, 15000);
+        }
+      };
+      // Start connection loop asynchronously so it doesn't block server boot
+      connectTelegram();
     } else {
       console.warn('WARNING: Telegram credentials missing. Client won\'t be initialized.');
     }
