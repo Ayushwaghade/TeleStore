@@ -22,6 +22,11 @@ app.use(cors({ origin: allowedOrigin }));
 // Global JSON middleware
 app.use(express.json());
 
+// Health check endpoint for cron pings
+app.get('/run', (req, res) => {
+  res.status(200).json({ status: 'running', timestamp: new Date() });
+});
+
 // Routes registration
 app.use('/api/auth', authRoutes);
 app.use('/api/files', fileRoutes);
