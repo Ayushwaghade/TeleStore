@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Inter", monospace;
+
+  /* Google Drive color palette */
+  --color-gd-bg: #f8fafd;
+  --color-gd-surface: #ffffff;
+  --color-gd-surface-hover: #f1f3f4;
+  --color-gd-surface-active: #e8f0fe;
+  --color-gd-sidebar: #f0f4f9;
+  --color-gd-blue: #1a73e8;
+  --color-gd-blue-hover: #1765cc;
+  --color-gd-blue-light: #e8f0fe;
+  --color-gd-blue-text: #1967d2;
+  --color-gd-text: #202124;
+  --color-gd-text-secondary: #5f6368;
+  --color-gd-text-muted: #80868b;
+  --color-gd-border: #dadce0;
+  --color-gd-border-light: #e8eaed;
+  --color-gd-error: #d93025;
+  --color-gd-error-bg: #fce8e6;
+  --color-gd-green: #1e8e3e;
+
+  /* Map old ts-* tokens to Drive palette so existing JSX re-themes automatically */
+  --color-ts-bg: #f8fafd;
+  --color-ts-surface: #ffffff;
+  --color-ts-surface-low: #f0f4f9;
+  --color-ts-surface-container: #f1f3f4;
+  --color-ts-surface-high: #e8eaed;
+  --color-ts-surface-highest: #dadce0;
+  --color-ts-surface-lowest: #ffffff;
+  --color-ts-primary: #1a73e8;
+  --color-ts-primary-light: #1967d2;
+  --color-ts-on-primary: #ffffff;
+  --color-ts-text: #202124;
+  --color-ts-text-muted: #5f6368;
+  --color-ts-outline: #dadce0;
+  --color-ts-outline-bright: #80868b;
+  --color-ts-error: #d93025;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: #f8fafd;
+  color: #202124;
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c1c6cb; border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #9aa0a6; background-clip: content-box; border: 2px solid transparent; }
+
+/* Progress animation */
+.progress-pulse { animation: pulse-progress 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+@keyframes pulse-progress { 0%,100% { opacity: 1; } 50% { opacity: .7; } }

@@ -1,0 +1,64 @@
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import authRoutes from './routes/auth.js';
+import fileRoutes from './routes/files.js';
+import folderRoutes from './routes/folders.js';
+import searchRoutes from './routes/search.js';
+import statsRoutes from './routes/stats.js';
+import shareRoutes from './routes/share.js';
+import { initTelegram } from './services/telegramService.js';
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// CORS setup
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }));
+
+// Global JSON middleware
+app.use(express.json());
+
+// Routes registration
+app.use('/api/auth', authRoutes);
+app.use('/api/files', fileRoutes);
+app.use('/api/folders', folderRoutes);
+app.use('/api/search', searchRoutes);
+app.use('/api/stats', statsRoutes);
+app.use('/api/share', shareRoutes);
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('[Error Handler]', err);
+  res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
+});
+
+async function start() {
+  try {
+    const mongoUri = process.env.MONGODB_URI;
+    if (!mongoUri) {
+      throw new Error('MONGODB_URI is not defined in the environment variables');
+    }
+    
+    await mongoose.connect(mongoUri);
+    console.log('MongoDB connected successfully');
+    
+    // Initialize GramJS MTProto client
+    if (process.env.TELEGRAM_SESSION && process.env.TELEGRAM_API_ID && process.env.TELEGRAM_API_HASH) {
+      await initTelegram();
+    } else {
+      console.warn('WARNING: Telegram credentials missing. Client won\'t be initialized.');
+    }
+    
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Fatal initialization error:', error);
+    process.exit(1);
+  }
+}
+
+start();

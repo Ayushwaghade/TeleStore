@@ -1,0 +1,19 @@
+# Backend node dependencies
+node_modules/
+
+# Environment files containing sensitive API credentials & sessions (CRITICAL!)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Logs and runtime diagnostics
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Server session / temporary files
+.cache/
+tmp/
